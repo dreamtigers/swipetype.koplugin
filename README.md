@@ -13,6 +13,7 @@ Swipe typing is on by default. To turn it off, untick **Settings → Device → 
 
 ## Use
 
+- **Choose the language:** swipe typing uses the word list of the keyboard layout on screen. To type Spanish, tick Español in **Settings → Device → Keyboard → Keyboard layouts**, then tap the globe key until the `ñ` key appears at the end of the middle row.
 - **Type a word:** slide a finger across its letters on the English or Spanish keyboard layout and lift. The best match is typed, with a space before it when needed. Up to four candidates appear in a bar above the keyboard.
 - **Pick another candidate:** tap it in the bar. It replaces the typed word.
 - **Delete a swiped word:** tap backspace right after swiping it.
@@ -53,7 +54,9 @@ While swipe typing is on:
 
 Paths are matched by shape, not by the keys they cross, because real swipes skip letters. In the LYF-18 recordings, 6 of 19 never reached one of the word's letters.
 
-**Word lists.** The lists come from subtitles (OpenSubtitles 2018), so they include inflected forms (`mounted`, `montaron`), contractions and frequencies, but not every rare word: `plugin` is missing, for example. The list for the current layout is loaded once the keyboard first appears. It takes about 9 MB of memory.
+**Word lists.** The lists come from subtitles (OpenSubtitles 2018), so they include inflected forms (`mounted`, `montaron`), contractions and frequencies, but not every rare word: `plugin` is missing, for example. Only the current layout's list is in memory: about 8.9 MB for English and 9.3 MB for Spanish. It stays loaded until KOReader exits.
+
+**Startup pause.** The word list is loaded and indexed 1 s after the keyboard first appears, and again after each switch to a layout in another language. This runs on KOReader's only thread, so the keyboard ignores input until it finishes. Input that arrives meanwhile is handled afterwards. On a Kobo Clara BW it takes about 1.2 s: 0.4 s to load the English list and 0.8 s to index it. After that, matching a swipe takes 50–400 ms (median 160 ms).
 
 **Candidate bar.** The bar is a toast widget, so KOReader draws it on top and never lets it block input. The keyboard wrapper handles taps on it, because the keyboard is the top widget that receives gestures. The bar copies the keyboard's tap settings, because KOReader applies the settings of the latest widget shown or closed.
 
