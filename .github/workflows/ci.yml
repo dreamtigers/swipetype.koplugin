@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_call:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Lua 5.1 and LuaJIT
+        run: sudo apt-get update && sudo apt-get install -y lua5.1 luajit
+
+      - name: Check syntax
+        run: luac5.1 -p $(git ls-files '*.lua')
+
+      - name: Run unit tests
+        run: |
+          lua5.1 spec/swipepath_test.lua
+          lua5.1 spec/matcher_test.lua
+
+      - name: Check matcher accuracy
+        run: luajit spec/eval_matcher.lua --check

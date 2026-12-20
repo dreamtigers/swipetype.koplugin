@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches the version in _meta.lua
+        run: |
+          version=$(sed -n 's/^ *version = "\(.*\)",$/\1/p' _meta.lua)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version \"$version\" in _meta.lua"
+            exit 1
+          fi
+
+      - name: Build the plugin zip
+        run: tools/build_release.sh
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/swipetype.koplugin.zip
+          --title "$GITHUB_REF_NAME" --generate-notes --verify-tag

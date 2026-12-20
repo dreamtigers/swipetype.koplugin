@@ -6,8 +6,9 @@ Status: MVP. Built against KOReader v2026.07.1 and v2026.07.2 (`frontend/ui/widg
 
 ## Install
 
-1. Copy `_meta.lua`, `main.lua`, `swipepath.lua`, `matcher.lua`, `candidatebar.lua` and the `dict/` folder to `.adds/koreader/plugins/swipetype.koplugin/` on the device.
-2. Restart KOReader.
+1. Download `swipetype.koplugin.zip` from the [latest release](https://github.com/dreamtigers/swipetype.koplugin/releases/latest).
+2. Unzip it into KOReader's `plugins/` folder (`.adds/koreader/plugins/` on a Kobo), so that `plugins/swipetype.koplugin/_meta.lua` exists.
+3. Restart KOReader.
 
 Swipe typing is on by default. To turn it off, untick **Settings → Device → Swipe typing → Swipe typing**.
 
@@ -33,6 +34,16 @@ While swipe typing is on:
 - Run the tests: `lua5.1 spec/swipepath_test.lua` and `lua5.1 spec/matcher_test.lua`.
 - Score the matcher: `luajit spec/eval_matcher.lua [-v] [--check]`. It reports top-1 and top-4 accuracy on 19 swipes recorded on a Kobo Clara BW (`spec/fixtures/`) and on 200 synthetic swipes per language. `--check` fails below the floors set in the script. KOReader's Linux AppImage includes a `luajit`.
 - Rebuild the word lists: see `dict/README.md`.
+- Build the release zip: `tools/build_release.sh` writes `dist/swipetype.koplugin.zip`.
+
+GitHub Actions runs the syntax check, the unit tests and `eval_matcher.lua --check` on every push and pull request.
+
+## Release
+
+1. Set `version` in `_meta.lua` to the new version, e.g. `0.2.0`, and commit.
+2. Tag the commit with the same version prefixed by `v`, and push the tag to GitHub: `git tag v0.2.0 && git push github v0.2.0`.
+
+The release workflow runs the tests, checks that the tag matches `_meta.lua`, and publishes a GitHub release with `swipetype.koplugin.zip` attached.
 
 ## How it works
 
