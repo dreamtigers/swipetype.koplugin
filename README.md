@@ -64,3 +64,7 @@ Paths are matched by shape, not by the keys they cross, because real swipes skip
 
 - The first pan arrives only after the finger moves `scaleByDPI(35)` px (about 65 px on a 300 dpi screen).
 - Resting on the first letter for 500 ms fires KOReader's hold, which opens the alternate-character popup and drops the path.
+
+## Licence
+
+The plugin is licensed under the [GNU Affero General Public License v3.0](LICENSE), like KOReader. The word lists in `dict/` are licensed under CC BY-SA 4.0; see `dict/README.md`.
